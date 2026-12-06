@@ -1,10 +1,12 @@
 # TUROS documentation (https://www.turos.app/docs)
 #
-# This file overrides Mintlify's auto-generated robots.txt. Mintlify's default
-# advertised "Content-Signal: ai-train=yes, search=yes, ai-input=yes", which
-# contradicted the AI-training signal published at the root of the same brand
-# (https://www.turos.app/robots.txt). The Content-Signal below is copied
-# verbatim from the root so both surfaces state one policy.
+# This file overrides Mintlify's auto-generated robots.txt so the docs state
+# TUROS's own crawler policy. Per the owner decision of 2026-12-01, AI training
+# and model-development crawlers (GPTBot, ClaudeBot, CCBot, Bytespider,
+# Google-Extended, Applebot-Extended) get the same access as general crawlers,
+# and the Content-Signal below allows ai-train. The root
+# (https://www.turos.app/robots.txt) is maintained separately and is not copied
+# here verbatim.
 #
 # Content signal semantics (Cloudflare Content Signals Policy):
 #   search:   building a search index and returning links/short excerpts.
@@ -16,38 +18,23 @@
 # AND RELATED RIGHTS IN THE DIGITAL SINGLE MARKET.
 
 User-agent: *
-Content-Signal: search=yes,ai-train=no,use=reference
+Content-Signal: search=yes,ai-train=yes,use=reference
 Allow: /
 Disallow: /cdn-cgi/
 Allow: /_next/image
 Disallow: /_next/
 
-# Training / broad model-development crawlers: disallowed, matching the root.
-User-agent: GPTBot
-Disallow: /
+# GPTBot, ClaudeBot, CCBot, Bytespider, Google-Extended and Applebot-Extended
+# have no group of their own, so they follow the `User-agent: *` rules above.
 
-User-agent: ClaudeBot
-Disallow: /
-
-User-agent: CCBot
-Disallow: /
-
-User-agent: Bytespider
-Disallow: /
-
-User-agent: Google-Extended
-Disallow: /
-
-User-agent: Applebot-Extended
-Disallow: /
-
+# Other broad crawlers: disallowed.
 User-agent: Amazonbot
 Disallow: /
 
 User-agent: meta-externalagent
 Disallow: /
 
-# AI search / user-directed retrieval crawlers stay allowed, matching the root.
+# AI search / user-directed retrieval crawlers stay allowed.
 User-agent: OAI-SearchBot
 Allow: /
 
